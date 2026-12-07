@@ -11,6 +11,91 @@ task. Coexists with any conventional release notes already here.
 - files touched / decisions locked
 -->
 
+## 2026-11-01 — box app
+
+- box app: a standalone eframe + cpal app that shows a patch on the cell grid with live module tiles and plays it.
+- Task `0027-box-app`; source: user request 2026-10-31: box standalone app first, one tile UI per module on a fixed cell grid, basic modules (sine, gates, env, output)
+
+## 2026-11-01 — box module library
+
+- box basic modules: Sine, Gates, Env and Output, each one file with DSP and a fixed-size tile view, registered in `MODULES`.
+- Task `0024-box-module-library`; source: user request 2026-10-31: box standalone app first, one tile UI per module on a fixed cell grid, basic modules (sine, gates, env, output)
+
+## 2026-11-01 — box engine
+
+- box engine: patch model, acyclic graph compiler with buffer reuse, and an allocation-free executor with lock-free plan swaps.
+- Task `0023-box-engine`; source: user request 2026-10-31: box standalone app first, one tile UI per module on a fixed cell grid, basic modules (sine, gates, env, output)
+
+## 2026-11-01 — grid foundation
+
+- box foundation: `specs/box.md` and `box-core`, the standard module interface (descriptor with cell size and ports, param specs, `Module` trait, lock-free param store) every box module implements.
+- Task `0014-grid-foundation`; source: user request 2026-10-31: box standalone app first, one tile UI per module on a fixed cell grid, basic modules (sine, gates, env, output)
+
+## 2026-10-30 — igorek nice port docs
+
+- Truce removed: the Igorek wrapper deleted (DSP kept), a nice-plug cheat-sheet replaces the truce one, and README, specs and drafts re-pointed at nice-plug.
+- Task `0018-igorek-nice-port-docs`; source: user request 2026-10-29: igorek port plus tooling/docs sweep
+
+## 2026-10-30 — kirya neon editor
+
+- Kirya's editor rebuilt on the neon kit: one combined IR graph with a dim spectrogram behind glowing envelopes, and PLATE/TONE/MOD knob tabs flanked by Dry/Wet and Freeze.
+- Task `0007-kirya-neon-editor`; source: user request 2026-10-29: implement Dark Neon design from sketch (specs/design.md)
+
+## 2026-10-30 — bogdan neon editor
+
+- Bogdan's editor rebuilt on the neon kit to match Kirya: header with help, one scope graph with label gutters, and a MODE / knobs / SHAPE control band.
+- Task `0006-bogdan-neon-editor`; source: user request 2026-10-29: implement Dark Neon design from sketch (specs/design.md)
+
+## 2026-10-30 — neon ui polish
+
+- neon-ui foundation and controls polished to the Dark Neon sketch: lit surfaces, Inter font, knob v2, button/tab/slider state ladders, unit readouts.
+- Task `0020-neon-ui-polish`; source: user request 2026-10-30: in-host Bogdan shot looks unpolished vs design sketch; plan UI component polish with a screenshot CLI
+
+## 2026-10-30 — nice migration foundation
+
+- Workspace on nice-plug 0.4 / egui 0.37 with the alloc-audit module, neon-ui param bindings, and Bogdan ported end-to-end including bundles.
+- Task `0016-nice-migration-foundation`; source: user request 2026-10-29: migrate to nice-plug (egui 0.37) per roadmap decision; three-task plan approved in session
+
+## 2026-10-30 — kirya nice port
+
+- Kirya ported to nice-plug as `ppc_kirya`: exact log-taper knobs, the IR render on the background executor behind a stale-request guard, and the legacy-look editor on NiceEguiApp.
+- Task `0017-kirya-nice-port`; source: user request 2026-10-29: kirya port to nice-plug after migration foundation
+
+## 2026-10-30 — neon ui snapshot cli
+
+- Headless PNG snapshots of neon-ui scenes via `cargo run -p neon-ui --example snapshot`.
+- Task `0019-neon-ui-snapshot-cli`; source: user request 2026-10-30: in-host Bogdan shot looks unpolished vs design sketch; plan UI component polish with a screenshot CLI
+
+## 2026-10-29 — neon ui displays
+
+- Display and chrome widgets for the neon-ui kit — select, tabs, meters, graph grids, header bar — framework-free, demoed in the showcase.
+- Task `0005-neon-ui-displays`; source: user request 2026-10-29: implement Dark Neon design from sketch (specs/design.md)
+
+## 2026-10-29 — neon ui controls
+
+- Interactive framework-free controls for the neon-ui kit — knobs, sliders, buttons/toggles, value entry — demoed in the showcase with a Bogdan preview.
+- Task `0004-neon-ui-controls`; source: user request 2026-10-29: implement Dark Neon design from sketch (specs/design.md)
+
+## 2026-10-29 — ui showcase
+
+- Host-free eframe showcase app rendering the neon-ui palette, surfaces, and glow as the suite's living style guide.
+- Task `0015-ui-showcase`; source: user request 2026-10-29: host-free app showcasing the neon-ui kit before the nice-plug migration
+
+## 2026-10-29 — neon ui theme
+
+- neon-ui crate with the Dark Neon palette, egui visuals, surface painters, and glow helper.
+- Task `0003-neon-ui-theme`; source: user request 2026-10-29: implement Dark Neon design from sketch (specs/design.md)
+
+## 2026-10-29 — clippy toolchain lint cleanup
+
+- Modernized 18 sites for the rustc 1.99 Clippy lints (`_f32` literals and `as_chunks`), restoring a clean `-D warnings` build.
+- Task `0002-clippy-toolchain-lint-cleanup`; source: clippy 0.1.99 failures on rustc 1.99 blocking task 0001's acceptance gate
+
+## 2026-10-29 — igorek two stage convolver
+
+- Two-stage convolver: Color and Room stages with baked selection/envelope, a partitioned FFT engine, and a Truce wrapper with an egui editor.
+- Task `0001-igorek-two-stage-convolver`; source: specs/ctx.md Igorek design task; landed in commit 0b73ddd
+
 ## 2026-08-07 — Kirya follow-ups: IR window, Hz formatting, per-plugin specs
 
 - **Adaptive IR probe window.** The probe rendered a fixed 3 s, so at the long
